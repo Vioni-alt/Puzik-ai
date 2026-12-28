@@ -5,36 +5,41 @@ from datetime import datetime
 URL = "https://devforum.roblox.com/c/updates/announcements/36.json"
 
 def get_news():
-    print("🤖 PUZIK AI — ROBLOX NEWS")
-    print("━━━━━━━━━━━━━━━━━━━━")
-
     request = urllib.request.Request(
         URL,
         headers={"User-Agent": "PuzikAI/1.0"}
     )
 
-    try:
-        with urllib.request.urlopen(request, timeout=20) as response:
-            data = json.loads(response.read().decode("utf-8"))
+    with urllib.request.urlopen(request, timeout=20) as response:
+        data = json.loads(response.read().decode("utf-8"))
 
-        topics = data.get("topic_list", {}).get("topics", [])
+    topics = data.get("topic_list", {}).get("topics", [])
 
-        if not topics:
-            print("Нових оголошень поки немає.")
-            return
+    print("🤖 PUZIK AI — НОВИНИ ROBLOX")
+    print("📅", datetime.now().strftime("%d.%m.%Y"))
+    print("━━━━━━━━━━━━━━━━━━")
 
-        for topic in topics[:8]:
-            title = topic.get("title", "Без заголовка")
-            slug = topic.get("slug", "")
-            topic_id = topic.get("id", "")
+    for topic in topics[:5]:
+        title = topic.get("title", "Без заголовка")
+        slug = topic.get("slug", "")
+        topic_id = topic.get("id", "")
+        link = f"https://devforum.roblox.com/t/{slug}/{topic_id}"
 
-            link = f"https://devforum.roblox.com/t/{slug}/{topic_id}"
+        post = f"""
+🎮 НОВИНИ ROBLOX
 
-            print("\n📰", title)
-            print("🔗", link)
+📰 {title}
 
-    except Exception as error:
-        print("Помилка отримання новин:", error)
+🔎 Детальніше читайте в офіційному джерелі:
+{link}
+
+🤖 PUZIK AI | Ігрові новини
+━━━━━━━━━━━━━━━━━━
+"""
+        print(post)
 
 if __name__ == "__main__":
-    get_news()
+    try:
+        get_news()
+    except Exception as error:
+        print("Помилка:", error)
