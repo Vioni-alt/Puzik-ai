@@ -1,26 +1,37 @@
-from datetime import datetime
+import urllib.request
+import xml.etree.ElementTree as ET
 
-BOT_NAME = "Puzik AI"
+RSS_URL = "https://blog.roblox.com/feed/"
 
-TOPICS = [
-    "🎮 Roblox",
-    "⭐ Brawl Stars",
-    "🤖 Технології та ШІ",
-    "🌍 Ігрові новини світу"
-]
+def get_roblox_news():
+    print("🤖 PUZIK AI — ROBLOX NEWS")
+    print("━━━━━━━━━━━━━━━━━━")
 
-def create_post():
-    today = datetime.now().strftime("%d.%m.%Y")
+    try:
+        request = urllib.request.Request(
+            RSS_URL,
+            headers={"User-Agent": "PuzikAI/1.0"}
+        )
 
-    print("🤖 PUZIK AI")
-    print(f"📅 {today}")
-    print("━━━━━━━━━━━━━━")
+        with urllib.request.urlopen(request, timeout=15) as response:
+            xml_data = response.read()
 
-    for topic in TOPICS:
-        print(f"\n{topic}")
-        print("Готуємо цікаві новини!")
+        root = ET.fromstring(xml_data)
+        items = root.findall(".//item")
 
-    print("\n💬 Слідкуйте за оновленнями!")
+        if not items:
+            print("Новин поки немає.")
+            return
+
+        for item in items[:5]:
+            title = item.findtext("title", "Без заголовка")
+            link = item.findtext("link", "")
+
+            print("\n📰", title)
+            print("🔗", link)
+
+    except Exception as error:
+        print("Не вдалося отримати новини:", error)
 
 if __name__ == "__main__":
-    create_post()
+    get_roblox_news()
