@@ -3,18 +3,24 @@ from datetime import datetime
 BOT_NAME = "Puzik AI"
 
 TOPICS = [
-    "Roblox",
-    "Brawl Stars",
-    "Технології та ШІ",
-    "Ігрові новини світу"
+    "🎮 Roblox",
+    "⭐ Brawl Stars",
+    "🤖 Технології та ШІ",
+    "🌍 Ігрові новини світу"
 ]
 
-def start():
-    print("🤖 Puzik AI запущено!")
-    print("Теми новин:")
+def create_post():
+    today = datetime.now().strftime("%d.%m.%Y")
+
+    print("🤖 PUZIK AI")
+    print(f"📅 {today}")
+    print("━━━━━━━━━━━━━━")
 
     for topic in TOPICS:
-        print("📰", topic)
+        print(f"\n{topic}")
+        print("Готуємо цікаві новини!")
+
+    print("\n💬 Слідкуйте за оновленнями!")
 
 if __name__ == "__main__":
-    start()
+    create_post()
