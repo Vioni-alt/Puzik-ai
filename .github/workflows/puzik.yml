@@ -1,3 +1,4 @@
+
 name: Puzik AI
 
 on:
@@ -12,7 +13,7 @@ jobs:
       - name: Get code
         uses: actions/checkout@v4
 
-            - name: Run Puzik AI
+      - name: Run Puzik AI
         env:
           VIBER_TOKEN: ${{ secrets.VIBER_TOKEN }}
         run: python main.py
